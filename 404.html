@@ -21,27 +21,28 @@ p{margin:0 0 10px;color:#86a19c}
 </head>
 <body>
 <main>
-  <!-- Sin datos guardados en este dispositivo: se va solo a la portada -->
+  <!-- Sin datos guardados en este dispositivo: se va solo a la ficha del App Store -->
   <div id="adios">
-    <p>Gymteca llegará al iPhone, en el App Store.</p>
-    <a class="b p" href="https://gymteca.com/">Ir a gymteca.com</a>
+    <p>Gymteca para iPhone ya está en el App Store.</p>
+    <a class="b p" href="https://apps.apple.com/app/id6848698380">Ver Gymteca en el App Store</a>
+    <a class="b" href="https://gymteca.com/">Ir a gymteca.com</a>
   </div>
   <!-- Con entrenos guardados aquí: antes de irse, la copia -->
   <div id="rescate" hidden>
     <h1>Gymteca ya no está en la web</h1>
-    <p>La app llegará al iPhone, en el App Store. En este dispositivo hay entrenos guardados: <strong id="cuanto" style="color:#eef6f4"></strong>.</p>
+    <p>La app para iPhone ya está en el App Store. En este dispositivo hay entrenos guardados: <strong id="cuanto" style="color:#eef6f4"></strong>.</p>
     <p>Guarda una copia antes de irte. Es el mismo archivo que «Guardar copia» de Ajustes.</p>
     <button class="b p" type="button" id="guardar">Guardar copia de mis datos</button>
-    <a class="b" href="https://gymteca.com/">Ir a gymteca.com</a>
+    <a class="b" href="https://apps.apple.com/app/id6848698380">Ver Gymteca en el App Store</a>
     <p id="ok" role="status"></p>
   </div>
 </main>
 <script>
 // Gymteca ya no se ofrece en esta dirección. Esta página quita el service worker y las cachés que pudieran quedar y
-// lleva a la portada. Si en este dispositivo hay entrenos guardados (localStorage «gymtrack_v3»), no se va sola: ofrece
+// lleva a la ficha del App Store. Si en este dispositivo hay entrenos guardados (localStorage «gymtrack_v3»), no se va sola: ofrece
 // descargarlos. Nunca borra ni envía esos datos: no salen del dispositivo.
 (function () {
-  var DESTINO = 'https://gymteca.com/', CLAVE = 'gymtrack_v3';
+  var DESTINO = 'https://apps.apple.com/app/id6848698380', CLAVE = 'gymtrack_v3';
   var est = null;
   try { est = JSON.parse(localStorage.getItem(CLAVE)); } catch (e) { est = null; }
   var nS = est && Array.isArray(est.sessions) ? est.sessions.length : 0, nW = est && Array.isArray(est.weights) ? est.weights.length : 0;
